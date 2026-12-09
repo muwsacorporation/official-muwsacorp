@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>MuwsaCorp Official</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #080808;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 8%;
+      border-bottom: 1px solid #222;
+    }
+
+    .logo { font-size: 23px; font-weight: bold; }
+    .logo span { color: #888; }
+
+    select {
+      background: #171717;
+      color: white;
+      border: 1px solid #333;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    main {
+      text-align: center;
+      padding: 120px 20px 90px;
+    }
+
+    .tag {
+      color: #999;
+      letter-spacing: 4px;
+      font-size: 12px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 8vw, 85px);
+      margin: 25px 0;
+      letter-spacing: -3px;
+    }
+
+    h1 span { color: #777; }
+
+    .subtitle {
+      color: #aaa;
+      font-size: 18px;
+      margin-bottom: 35px;
+    }
+
+    .button {
+      display: inline-block;
+      color: #080808;
+      background: white;
+      padding: 15px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 50px 8%;
+      text-align: center;
+      border-top: 1px solid #222;
+    }
+
+    h2 { margin-bottom: 25px; font-size: 28px; }
+
+    .community {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .community a {
+      color: white;
+      background: #171717;
+      border: 1px solid #333;
+      padding: 15px 22px;
+      border-radius: 15px;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #666;
+      border-top: 1px solid #222;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Muwsa<span>Corp.</span></div>
+    <select id="language" aria-label="Language">
+      <option value="en">ENG</option>
+      <option value="uz">UZ</option>
+      <option value="qqr">QQR</option>
+    </select>
+  </header>
+
+  <main>
+    <p class="tag">INDEPENDENT TECHNOLOGY BRAND</p>
+    <h1>Muwsa<span>Corp</span></h1>
+    <p class="subtitle" id="motto">Think Smart. Build the Future.</p>
+    <a class="button" href="#community" id="explore">Explore</a>
+  </main>
+
+  <section id="community">
+    <h2 id="communityTitle">Our Community</h2>
+    <div class="community">
+      <a href="https://t.me/muwsacorp">🌐 @muwsacorp</a>
+      <a href="https://t.me/muwsacorp_uzb">🇺🇿 @muwsacorp_uzb</a>
+      <a href="https://t.me/muwsacorp_qqr">🌍 @muwsacorp_qqr</a>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="contactTitle">Contact</h2>
+    <p><a href="mailto:muwsacorporation@gmail.com"
+      style="color:#aaa;">muwsacorporation@gmail.com</a></p>
+  </section>
+
+  <footer>
+    © 2026 MuwsaCorp. All rights reserved.
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        motto: "Think Smart. Build the Future.",
+        explore: "Explore",
+        communityTitle: "Our Community",
+        contactTitle: "Contact"
+      },
+      uz: {
+        motto: "Aqlli fikrla. Kelajakni yarat.",
+        explore: "Boshlash",
+        communityTitle: "Bizning hamjamiyat",
+        contactTitle: "Aloqa"
+      },
+      qqr: {
+        motto: "Aqıllı oyla. Keleshekti qur.",
+        explore: "Baslaw",
+        communityTitle: "Bizdiń jámiyet",
+        contactTitle: "Baylanıs"
+      }
+    };
+
+    document.getElementById("language").addEventListener("change", (e) => {
+      const t = translations[e.target.value];
+      document.getElementById("motto").textContent = t.motto;
+      document.getElementById("explore").textContent = t.explore;
+      document.getElementById("communityTitle").textContent = t.communityTitle;
+      document.getElementById("contactTitle").textContent = t.contactTitle;
+    });
+  </script>
+
+</body>
+</html>
