@@ -4,487 +4,438 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b17">
-<title>MuwsaCorp Official</title>
+<meta name="theme-color" content="#050807">
+<title>MuwsaCorp — Official</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --bg:#050807;
+  --surface:#0c1510;
+  --text:#f5fff8;
+  --muted:#a0b3a6;
+  --accent:#35ff85;
+  --border:rgba(53,255,133,.22);
+  --shadow:rgba(53,255,133,.13);
 }
 
-:root {
-  --text: #ffffff;
-  --muted: #c3c5d2;
-  --glass: rgba(255,255,255,.09);
-  --border: rgba(255,255,255,.19);
-  --accent: #f5b8dc;
+body.light {
+  --bg:#ffffff;
+  --surface:#f4f4f4;
+  --text:#080808;
+  --muted:#626262;
+  --accent:#111111;
+  --border:rgba(0,0,0,.14);
+  --shadow:rgba(0,0,0,.07);
 }
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
 
 body {
-  font-family: Arial, sans-serif;
-  color: var(--text);
-  background: #080b17;
-  min-height: 100vh;
-  overflow-x: hidden;
-  transition: background .6s, color .6s;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial, sans-serif;
+  transition:background .4s,color .4s;
+  overflow-x:hidden;
 }
 
-/* ANIMATED CHERRY BLOSSOM BACKGROUND */
+a { color:inherit; }
 
-.scene {
-  position: fixed;
-  inset: 0;
-  z-index: -3;
-  overflow: hidden;
+/* BACKGROUND */
+
+.background {
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
   background:
-    radial-gradient(ellipse at 50% 75%, #49304d 0%, transparent 48%),
-    linear-gradient(180deg, #080d23 0%, #202947 55%, #51394f 100%);
-  transition: background 1s;
+    radial-gradient(ellipse at 50% 0%,var(--shadow),transparent 55%),
+    linear-gradient(135deg,var(--bg),var(--surface));
 }
 
-.scene::before {
-  content: "";
-  position: absolute;
-  inset: -10%;
-  background:
-    radial-gradient(ellipse at 15% 55%, rgba(245,160,213,.35), transparent 30%),
-    radial-gradient(ellipse at 80% 35%, rgba(120,145,210,.23), transparent 35%);
-  animation: atmosphere 12s ease-in-out infinite alternate;
+.grid-bg {
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.18;
+  background-image:
+    linear-gradient(var(--border) 1px,transparent 1px),
+    linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:55px 55px;
+  mask-image:linear-gradient(to bottom,black,transparent 85%);
 }
 
-.scene::after {
-  content: "";
-  position: absolute;
-  left: -10%;
-  right: -10%;
-  bottom: -5%;
-  height: 35%;
-  background: linear-gradient(180deg, #332b43, #111827);
-  border-radius: 50% 50% 0 0;
-  transform: scaleX(1.2);
+.glow {
+  position:fixed;
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  background:var(--accent);
+  opacity:.055;
+  filter:blur(130px);
+  pointer-events:none;
+  z-index:-1;
+  animation:glowMove 12s ease-in-out infinite alternate;
 }
 
-.hill {
-  position: absolute;
-  bottom: 13%;
-  width: 70%;
-  height: 22%;
-  background: #222b40;
-  border-radius: 50% 50% 0 0;
-  filter: blur(3px);
+@keyframes glowMove {
+  from { transform:translate(-15vw,-10vh); }
+  to { transform:translate(65vw,35vh); }
 }
 
-.hill.one { left: -25%; }
-.hill.two {
-  right: -25%;
-  bottom: 16%;
-  background: #302a42;
+/* MOUSE WAVE */
+
+#mouse-waves {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:100;
+  overflow:hidden;
 }
 
-/* CHERRY BLOSSOM TREES */
-
-.tree {
-  position: absolute;
-  bottom: 12%;
-  width: 210px;
-  height: 390px;
-  opacity: .85;
+.wave {
+  position:absolute;
+  width:35px;
+  height:35px;
+  border:1px solid var(--accent);
+  border-radius:50%;
+  transform:translate(-50%,-50%) scale(.2);
+  animation:wave .9s ease-out forwards;
+  box-shadow:0 0 15px var(--shadow);
 }
 
-.tree.left { left: -25px; }
-.tree.right {
-  right: -25px;
-  transform: scaleX(-1);
-}
-
-.trunk {
-  position: absolute;
-  bottom: 0;
-  left: 45%;
-  width: 18px;
-  height: 65%;
-  background: linear-gradient(90deg,#30252f,#695064,#29202d);
-  border-radius: 50%;
-  transform: rotate(-7deg);
-}
-
-.branch {
-  position: absolute;
-  height: 9px;
-  background: #514052;
-  border-radius: 50%;
-  transform-origin: left;
-}
-
-.branch.b1 {
-  left: 45%;
-  top: 35%;
-  width: 100px;
-  transform: rotate(-38deg);
-}
-
-.branch.b2 {
-  left: 45%;
-  top: 48%;
-  width: 110px;
-  transform: rotate(-12deg);
-}
-
-.branch.b3 {
-  left: 40%;
-  top: 25%;
-  width: 85px;
-  transform: rotate(-65deg);
-}
-
-.blossom {
-  position: absolute;
-  width: 115px;
-  height: 95px;
-  background:
-    radial-gradient(ellipse at 50% 50%, #f8c4e0 0 12%, transparent 14%),
-    radial-gradient(ellipse at 50% 12%, #f5b7d9 0 29%, transparent 31%),
-    radial-gradient(ellipse at 88% 42%, #efa5d0 0 29%, transparent 31%),
-    radial-gradient(ellipse at 70% 90%, #f7c4e1 0 29%, transparent 31%),
-    radial-gradient(ellipse at 20% 80%, #edacd0 0 29%, transparent 31%),
-    radial-gradient(ellipse at 12% 35%, #f7c8e4 0 29%, transparent 31%);
-  filter: drop-shadow(0 0 15px rgba(255,170,220,.28));
-}
-
-.blossom.one { top: 5%; left: 15%; }
-.blossom.two { top: 28%; left: 48%; transform: scale(.8); }
-.blossom.three { top: 42%; left: 0; transform: scale(.75); }
-
-/* FALLING PETALS */
-
-#petals {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.petal {
-  position: absolute;
-  top: -30px;
-  width: 12px;
-  height: 9px;
-  background: #f8c2df;
-  border-radius: 100% 0 100% 0;
-  opacity: .7;
-  animation: fall linear infinite;
-}
-
-@keyframes fall {
-  0% { transform: translate(0,-5vh) rotate(0deg); }
-  50% { transform: translate(65px,50vh) rotate(180deg); }
-  100% { transform: translate(-30px,110vh) rotate(360deg); }
-}
-
-@keyframes atmosphere {
-  from { transform: translateX(-3%) scale(1); }
-  to { transform: translateX(3%) scale(1.12); }
+@keyframes wave {
+  to {
+    transform:translate(-50%,-50%) scale(3.5);
+    opacity:0;
+  }
 }
 
 /* HEADER */
 
 header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 23px 7%;
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(15px);
-  background: rgba(0,0,0,.12);
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 7%;
+  background:color-mix(in srgb,var(--bg) 85%,transparent);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
 }
 
 .logo {
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -1px;
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:-1px;
 }
 
-.logo span { color: var(--accent); }
+.logo span { color:var(--accent); }
 
 .controls {
-  display: flex;
-  gap: 10px;
+  display:flex;
+  align-items:center;
+  gap:10px;
 }
 
 .control {
-  color: var(--text);
-  background: var(--glass);
-  border: 1px solid var(--border);
-  padding: 11px 14px;
-  border-radius: 12px;
-  cursor: pointer;
-  font-size: 14px;
-  backdrop-filter: blur(12px);
+  padding:10px 13px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:10px;
+  cursor:pointer;
 }
+
+/* NAVIGATION */
+
+nav {
+  display:flex;
+  justify-content:center;
+  gap:28px;
+  padding:18px 10px;
+  flex-wrap:wrap;
+}
+
+nav a {
+  font-size:13px;
+  text-decoration:none;
+  color:var(--muted);
+  transition:.2s;
+}
+
+nav a:hover { color:var(--accent); }
 
 /* HERO */
 
-main {
-  min-height: 78vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 70px 20px;
-}
-
 .hero {
-  max-width: 850px;
+  min-height:75vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:70px 20px;
 }
 
-.tag {
-  letter-spacing: 5px;
-  font-size: 12px;
-  color: var(--muted);
+.hero-content { max-width:850px; }
+
+.eyebrow {
+  color:var(--accent);
+  font-size:12px;
+  letter-spacing:5px;
 }
 
 h1 {
-  font-size: clamp(55px, 10vw, 105px);
-  letter-spacing: -6px;
-  margin: 25px 0;
-  text-shadow: 0 5px 35px rgba(0,0,0,.3);
+  font-size:clamp(55px,10vw,105px);
+  letter-spacing:-6px;
+  margin:28px 0;
+  font-weight:800;
 }
 
-h1 span { color: var(--accent); }
+h1 span { color:var(--accent); }
 
-.motto {
-  color: var(--muted);
-  font-size: clamp(16px, 3vw, 22px);
-  margin-bottom: 40px;
+.subtitle {
+  color:var(--muted);
+  font-size:clamp(16px,3vw,22px);
+  margin-bottom:38px;
 }
 
-.explore {
-  display: inline-block;
-  color: #17121d;
-  background: #fff;
-  padding: 15px 35px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: .3s;
+.primary {
+  display:inline-block;
+  text-decoration:none;
+  color:var(--bg);
+  background:var(--accent);
+  padding:15px 32px;
+  border-radius:12px;
+  font-weight:bold;
+  transition:.25s;
 }
 
-.explore:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 30px rgba(255,180,220,.3);
+.primary:hover {
+  transform:translateY(-5px);
+  box-shadow:0 0 30px var(--shadow);
 }
 
-/* CONTENT CARDS */
+/* SECTIONS */
 
-.content {
-  padding: 70px 7%;
-  text-align: center;
+section { padding:85px 7%; }
+
+.section-heading {
+  text-align:center;
+  margin-bottom:42px;
 }
 
-.content h2 {
-  font-size: 32px;
-  margin-bottom: 35px;
+.section-heading h2 {
+  font-size:32px;
+  margin-bottom:12px;
 }
+
+.section-heading p {
+  color:var(--muted);
+}
+
+/* FOUR OPTIONS */
 
 .cards {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 17px;
-  max-width: 1150px;
-  margin: auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:17px;
+  max-width:1200px;
+  margin:auto;
 }
 
 .card {
-  min-height: 175px;
-  padding: 27px 18px;
-  text-align: left;
-  background: var(--glass);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  backdrop-filter: blur(20px);
-  color: var(--text);
-  cursor: pointer;
-  transition: .3s;
+  min-height:205px;
+  text-align:left;
+  padding:25px;
+  color:var(--text);
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:17px;
+  cursor:pointer;
+  transition:.3s;
 }
 
 .card:hover {
-  transform: translateY(-8px);
-  background: rgba(255,255,255,.17);
-  border-color: var(--accent);
+  transform:translateY(-8px);
+  border-color:var(--accent);
+  box-shadow:0 12px 40px var(--shadow);
 }
 
-.number {
-  color: var(--accent);
-  font-size: 13px;
-  letter-spacing: 2px;
+.card-number {
+  color:var(--accent);
+  font-size:12px;
+  letter-spacing:2px;
 }
 
 .card h3 {
-  font-size: 19px;
-  margin: 20px 0 10px;
+  font-size:19px;
+  margin:30px 0 12px;
 }
 
 .card p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
 }
 
-/* INFORMATION PANEL */
-
-.panel {
-  display: none;
-  max-width: 800px;
-  margin: 35px auto;
-  padding: 35px;
-  background: var(--glass);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  backdrop-filter: blur(20px);
-  text-align: left;
-  line-height: 1.8;
+.card-arrow {
+  display:block;
+  color:var(--accent);
+  margin-top:17px;
 }
 
-.panel.show { display: block; }
+/* INFORMATION */
 
-.panel h2 { margin-bottom: 15px; }
+.info {
+  display:none;
+  max-width:850px;
+  margin:35px auto 0;
+  padding:30px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:17px;
+  line-height:1.8;
+}
+
+.info.active { display:block; }
+
+.info h3 {
+  color:var(--accent);
+  margin-bottom:15px;
+}
+
+.info p { color:var(--muted); }
 
 .close {
-  margin-top: 20px;
-  background: var(--glass);
-  border: 1px solid var(--border);
-  color: var(--text);
-  padding: 10px 18px;
-  border-radius: 10px;
-  cursor: pointer;
+  margin-top:20px;
+  padding:10px 17px;
+  color:var(--text);
+  background:transparent;
+  border:1px solid var(--border);
+  border-radius:9px;
+  cursor:pointer;
+}
+
+/* PROJECTS */
+
+.projects {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.project {
+  padding:25px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:var(--surface);
+  transition:.3s;
+}
+
+.project:hover {
+  border-color:var(--accent);
+  transform:translateY(-5px);
+}
+
+.project h3 {
+  color:var(--accent);
+  margin-bottom:12px;
+}
+
+.project p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+}
+
+.project small {
+  display:inline-block;
+  margin-top:18px;
+  color:var(--muted);
+  letter-spacing:1px;
 }
 
 /* COMMUNITY */
 
 .community {
-  text-align: center;
-  padding: 60px 15px;
-  border-top: 1px solid var(--border);
+  text-align:center;
+  border-top:1px solid var(--border);
 }
 
-.links {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 13px;
-  margin-top: 25px;
+.community-links {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:28px;
 }
 
-.links a {
-  text-decoration: none;
-  color: var(--text);
-  background: var(--glass);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 14px 20px;
-  backdrop-filter: blur(15px);
+.community-links a {
+  padding:14px 20px;
+  text-decoration:none;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  transition:.2s;
+}
+
+.community-links a:hover {
+  border-color:var(--accent);
+  color:var(--accent);
+}
+
+.email {
+  display:inline-block;
+  margin-top:18px;
+  color:var(--accent);
+  text-decoration:none;
 }
 
 footer {
-  text-align: center;
-  padding: 30px;
-  color: var(--muted);
-  border-top: 1px solid var(--border);
-}
-
-/* WHITE SYSTEM */
-
-body.light {
-  --text: #292139;
-  --muted: #51445f;
-  --glass: rgba(255,255,255,.38);
-  --border: rgba(95,65,110,.2);
-  --accent: #b64f91;
-  background: #f8eafa;
-}
-
-body.light .scene {
-  background:
-    radial-gradient(ellipse at 50% 70%, #ffd6eb 0%, transparent 55%),
-    linear-gradient(180deg,#a8d9f4 0%,#f5d7eb 60%,#fff0e7 100%);
-}
-
-body.light .scene::before {
-  background:
-    radial-gradient(ellipse at 15% 55%,rgba(255,255,255,.7),transparent 35%),
-    radial-gradient(ellipse at 80% 35%,rgba(255,222,242,.8),transparent 40%);
-}
-
-body.light .scene::after {
-  background: linear-gradient(180deg,#d7a8c7,#9b91b0);
-}
-
-body.light .hill { background: #b9a3c4; }
-body.light .hill.two { background: #d5b4ce; }
-body.light .trunk { background: #806078; }
-body.light .branch { background: #806078; }
-
-body.light .petal {
-  background: #e78fbe;
-}
-
-body.light header {
-  background: rgba(255,255,255,.22);
-}
-
-body.light .explore {
-  background: #32213f;
-  color: white;
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  font-size:13px;
 }
 
 /* MOBILE */
 
-@media(max-width:800px) {
-  .cards { grid-template-columns: repeat(2,1fr); }
+@media(max-width:900px) {
+  .cards { grid-template-columns:repeat(2,1fr); }
+  .projects { grid-template-columns:repeat(2,1fr); }
 }
 
-@media(max-width:480px) {
-  header { padding: 18px 5%; }
-  .logo { font-size: 20px; }
-  .control { padding: 9px; }
-  .cards { grid-template-columns: 1fr; }
-  .tree { transform: scale(.7); transform-origin: bottom; }
-  .tree.right { transform: scaleX(-1) scale(.7); }
+@media(max-width:550px) {
+  header { padding:16px 4%; }
+  .logo { font-size:19px; }
+  .controls { gap:5px; }
+  .control { padding:9px 8px; font-size:12px; }
+  nav { gap:16px; }
+  .cards,.projects { grid-template-columns:1fr; }
+  h1 { letter-spacing:-3px; }
+  section { padding:65px 5%; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="scene">
-  <div class="hill one"></div>
-  <div class="hill two"></div>
-
-  <div class="tree left">
-    <div class="trunk"></div>
-    <div class="branch b1"></div>
-    <div class="branch b2"></div>
-    <div class="branch b3"></div>
-    <div class="blossom one"></div>
-    <div class="blossom two"></div>
-    <div class="blossom three"></div>
-  </div>
-
-  <div class="tree right">
-    <div class="trunk"></div>
-    <div class="branch b1"></div>
-    <div class="branch b2"></div>
-    <div class="branch b3"></div>
-    <div class="blossom one"></div>
-    <div class="blossom two"></div>
-    <div class="blossom three"></div>
-  </div>
-</div>
-
-<div id="petals"></div>
+<div class="background"></div>
+<div class="grid-bg"></div>
+<div class="glow"></div>
+<div id="mouse-waves"></div>
 
 <header>
   <div class="logo">Muwsa<span>Corp.</span></div>
@@ -496,69 +447,151 @@ body.light .explore {
       <option value="qqr">QQR</option>
     </select>
 
-    <button class="control" id="theme">🌙 Dark</button>
+    <button class="control" id="theme">● Dark</button>
   </div>
 </header>
 
-<main>
-  <div class="hero">
-    <p class="tag" id="tag">INDEPENDENT TECHNOLOGY BRAND</p>
+<nav>
+  <a href="#home">Home</a>
+  <a href="#discover">Discover</a>
+  <a href="#projects">Projects</a>
+  <a href="#community">Community</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main class="hero" id="home">
+  <div class="hero-content">
+    <p class="eyebrow" id="eyebrow">
+      INDEPENDENT TECHNOLOGY BRAND
+    </p>
+
     <h1>Muwsa<span>Corp</span></h1>
-    <p class="motto" id="motto">Think Smart. Build the Future.</p>
-    <a href="#discover" class="explore" id="explore">Explore ↓</a>
+
+    <p class="subtitle" id="motto">
+      Think Smart. Build the Future.
+    </p>
+
+    <a href="#discover" class="primary" id="explore">
+      Explore ↓
+    </a>
   </div>
 </main>
 
-<section class="content" id="discover">
-  <h2 id="discoverTitle">Discover MuwsaCorp</h2>
-
-  <div class="cards">
-    <button class="card" onclick="openPanel(0)">
-      <span class="number">01 / ABOUT</span>
-      <h3 id="card1">Who We Are</h3>
-      <p id="desc1">Discover our identity.</p>
-    </button>
-
-    <button class="card" onclick="openPanel(1)">
-      <span class="number">02 / WEBSITE</span>
-      <h3 id="card2">About This Site</h3>
-      <p id="desc2">Learn about this platform.</p>
-    </button>
-
-    <button class="card" onclick="openPanel(2)">
-      <span class="number">03 / FUTURE</span>
-      <h3 id="card3">What's Coming</h3>
-      <p id="desc3">Explore our future plans.</p>
-    </button>
-
-    <button class="card" onclick="openPanel(3)">
-      <span class="number">04 / UPDATES</span>
-      <h3 id="card4">Latest News</h3>
-      <p id="desc4">Read our latest updates.</p>
-    </button>
+<section id="discover">
+  <div class="section-heading">
+    <h2 id="discover-title">Discover MuwsaCorp</h2>
+    <p id="discover-subtitle">Explore our world.</p>
   </div>
 
-  <div class="panel" id="panel">
-    <h2 id="panelTitle"></h2>
-    <p id="panelText"></p>
-    <button class="close" onclick="closePanel()" id="close">Close ✕</button>
+  <div class="cards">
+
+    <button class="card" onclick="openInfo(0)">
+      <span class="card-number">01 / ABOUT</span>
+      <h3 id="c1">Who is this site?</h3>
+      <p id="d1">Discover the MuwsaCorp identity.</p>
+      <span class="card-arrow">Explore ↗</span>
+    </button>
+
+    <button class="card" onclick="openInfo(1)">
+      <span class="card-number">02 / INFORMATION</span>
+      <h3 id="c2">What about this site?</h3>
+      <p id="d2">Learn about our official website.</p>
+      <span class="card-arrow">Explore ↗</span>
+    </button>
+
+    <button class="card" onclick="openInfo(2)">
+      <span class="card-number">03 / FUTURE</span>
+      <h3 id="c3">What's coming?</h3>
+      <p id="d3">See what is coming next.</p>
+      <span class="card-arrow">Explore ↗</span>
+    </button>
+
+    <button class="card" onclick="openInfo(3)">
+      <span class="card-number">04 / UPDATES</span>
+      <h3 id="c4">What is news?</h3>
+      <p id="d4">Discover our announcements.</p>
+      <span class="card-arrow">Explore ↗</span>
+    </button>
+
+  </div>
+
+  <div class="info" id="info">
+    <h3 id="info-title"></h3>
+    <p id="info-text"></p>
+    <button class="close" onclick="closeInfo()" id="close">
+      Close ×
+    </button>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-heading">
+    <h2 id="projects-title">Our Projects</h2>
+    <p id="projects-subtitle">Ideas becoming reality.</p>
+  </div>
+
+  <div class="projects">
+
+    <article class="project">
+      <h3>MuwsaCorp Helper</h3>
+      <p>A Telegram assistant created for the MuwsaCorp community.</p>
+      <small>TELEGRAM BOT</small>
+    </article>
+
+    <article class="project">
+      <h3>QQR</h3>
+      <p>A social platform project focused on Qaraqalpaqstan.</p>
+      <small>SOCIAL PLATFORM</small>
+    </article>
+
+    <article class="project">
+      <h3>UZB</h3>
+      <p>A separate social platform project for Uzbekistan.</p>
+      <small>SOCIAL PLATFORM</small>
+    </article>
+
+    <article class="project">
+      <h3>SimpleLife</h3>
+      <p>A private personal vault app concept with privacy-focused features.</p>
+      <small>PRIVATE APP</small>
+    </article>
+
+    <article class="project">
+      <h3>NOTEPAD</h3>
+      <p>A shopping and list management application project.</p>
+      <small>PRODUCTIVITY APP</small>
+    </article>
+
+    <article class="project">
+      <h3>MuwsaDevoleper</h3>
+      <p>An AI developer assistant project.</p>
+      <small>AI PROJECT</small>
+    </article>
+
   </div>
 </section>
 
 <section class="community" id="community">
-  <h2 id="communityTitle">Our Community</h2>
+  <div class="section-heading">
+    <h2 id="community-title">Our Community</h2>
+    <p>Connect with MuwsaCorp.</p>
+  </div>
 
-  <div class="links">
+  <div class="community-links">
     <a href="https://t.me/muwsacorp">🌐 @muwsacorp</a>
     <a href="https://t.me/muwsacorp_uzb">🇺🇿 @muwsacorp_uzb</a>
     <a href="https://t.me/muwsacorp_qqr">🌍 @muwsacorp_qqr</a>
   </div>
+</section>
 
-  <h2 id="contactTitle" style="margin-top:55px">Contact</h2>
-  <a href="mailto:muwsacorporation@gmail.com"
-     style="color:var(--text);text-decoration:none">
-    muwsacorporation@gmail.com
-  </a>
+<section id="contact" style="text-align:center">
+  <div class="section-heading">
+    <h2 id="contact-title">Contact</h2>
+    <p>Let's connect.</p>
+    <a class="email" href="mailto:muwsacorporation@gmail.com">
+      muwsacorporation@gmail.com
+    </a>
+  </div>
 </section>
 
 <footer>
@@ -566,137 +599,156 @@ body.light .explore {
 </footer>
 
 <script>
-/* PETALS */
 
-const petals = document.getElementById("petals");
-
-for (let i = 0; i < 30; i++) {
-  const petal = document.createElement("div");
-  petal.className = "petal";
-  petal.style.left = Math.random() * 100 + "%";
-  petal.style.animationDuration = (8 + Math.random() * 12) + "s";
-  petal.style.animationDelay = (-Math.random() * 15) + "s";
-  petal.style.opacity = .3 + Math.random() * .6;
-  petals.appendChild(petal);
-}
-
-/* THEME */
+/* THEME SYSTEM */
 
 const themeButton = document.getElementById("theme");
 
 function setTheme(light) {
-  document.body.classList.toggle("light", light);
-  themeButton.textContent = light ? "☀️ White" : "🌙 Dark";
-  localStorage.setItem("muwsacorp-theme", light ? "light" : "dark");
+  document.body.classList.toggle("light",light);
+  themeButton.textContent = light ? "○ White" : "● Dark";
+  localStorage.setItem("muwsacorp-theme",light ? "light":"dark");
 }
 
-setTheme(localStorage.getItem("muwsacorp-theme") === "light");
+setTheme(localStorage.getItem("muwsacorp-theme")==="light");
 
-themeButton.addEventListener("click", () => {
+themeButton.addEventListener("click",()=>{
   setTheme(!document.body.classList.contains("light"));
 });
 
-/* CONTENT */
 
-const content = {
-  en: [
-    ["Who We Are", "MuwsaCorp is an independent technology brand built around creativity, technology and future ideas."],
-    ["About This Site", "Welcome to MuwsaCorp Official. This website is a home for our identity, community, projects and announcements."],
-    ["What's Coming", "New ideas, digital projects, updates and exciting experiences are part of our journey. More information will be announced here."],
-    ["Latest News", "Welcome to our news section. Official announcements and project updates will appear here."]
+/* MOUSE WAVE EFFECT */
+
+const waveArea = document.getElementById("mouse-waves");
+let lastWave = 0;
+
+document.addEventListener("mousemove",event=>{
+  const now = Date.now();
+  if(now-lastWave<75) return;
+  lastWave=now;
+
+  const wave=document.createElement("span");
+  wave.className="wave";
+  wave.style.left=event.clientX+"px";
+  wave.style.top=event.clientY+"px";
+
+  waveArea.appendChild(wave);
+  setTimeout(()=>wave.remove(),950);
+});
+
+
+/* MULTILINGUAL INFORMATION */
+
+const infoData = {
+  en:[
+    ["Who We Are","MuwsaCorp is an independent technology brand. It is built around creativity, technology, digital products and future ideas. The brand name comes from its founder, Muwsa."],
+    ["About This Site","MuwsaCorp Official is the central website for learning about the brand, discovering projects, connecting with the community and reading announcements."],
+    ["What's Coming","More digital projects, product updates, new experiences and community developments are planned. Confirmed announcements will be published here."],
+    ["Latest News","This is the official news section. New announcements and project updates will be published here as they become available."]
   ],
-  uz: [
-    ["Biz kimmiz?", "MuwsaCorp — ijodkorlik, texnologiya va kelajak g‘oyalari asosida yaratilgan mustaqil texnologik brend."],
-    ["Bu sayt haqida", "MuwsaCorp Official saytiga xush kelibsiz! Bu yerda brendimiz, hamjamiyatimiz, loyihalarimiz va yangiliklarimiz joylashadi."],
-    ["Nimalar kutilmoqda?", "Yangi g‘oyalar, raqamli loyihalar va qiziqarli yangiliklar bizning kelajak rejalarimizning bir qismidir."],
-    ["So‘nggi yangiliklar", "Rasmiy e'lonlar va loyihalarimiz haqidagi yangiliklar shu yerda joylashtiriladi."]
+  uz:[
+    ["Biz kimmiz?","MuwsaCorp — ijodkorlik, texnologiya, raqamli mahsulotlar va kelajak g‘oyalari asosida rivojlanayotgan mustaqil texnologik brend. Brend nomi uning asoschisi Muwsa nomidan olingan."],
+    ["Bu sayt haqida","MuwsaCorp Official — brend haqida ma'lumot olish, loyihalarni ko‘rish, hamjamiyat bilan bog‘lanish va rasmiy yangiliklarni kuzatish uchun markaziy sayt."],
+    ["Nimalar kutilmoqda?","Yangi raqamli loyihalar, mahsulot yangilanishlari va hamjamiyat uchun yangi imkoniyatlar rejalashtirilgan. Tasdiqlangan e'lonlar shu yerda chiqadi."],
+    ["So‘nggi yangiliklar","Bu rasmiy yangiliklar bo‘limi. Yangi e'lonlar va loyiha yangilanishlari tayyor bo‘lganda shu yerda joylashtiriladi."]
   ],
-  qqr: [
-    ["Biz kim bolamız?", "MuwsaCorp — dóretiwshilik, texnologiya hám keleshek ideyaları tiykarındaǵı ǵárezsiz texnologiyalıq brend."],
-    ["Bul sayt haqqında", "MuwsaCorp Official saytına xosh kelipsiz! Bul jerde brendimiz, jámiyetimiz hám joybarlarımız haqqında maǵlıwmat boladı."],
-    ["Ne kútiledi?", "Jańa ideyalar, cifrlı joybarlar hám qızıqlı jańalıqlar keleshek rejemizdiń bir bólegi."],
-    ["Sońǵı jańalıqlar", "Rásmiy xabarlar hám joybarlarımız haqqındaǵı jańalıqlar usı jerde jaylastırıladı."]
+  qqr:[
+    ["Biz kim bolamız?","MuwsaCorp — dóretiwshilik, texnologiya, cifrlı ónimler hám keleshek ideyaları tiykarında rawajlanıp atırǵan ǵárezsiz texnologiyalıq brend. Brend atı onıń tiykar salıwshısı Muwsa atınan alınǵan."],
+    ["Bul sayt haqqında","MuwsaCorp Official — brend haqqında maǵlıwmat alıw, joybarlardı kóriw, jámiyet penen baylanısıw hám rásmiy jańalıqlardı biliw ushın sayt."],
+    ["Ne kútiledi?","Jańa cifrlı joybarlar, ónim jańalanıwları hám jámiyet ushın jańa múmkinshilikler rejelestirilgen."],
+    ["Sońǵı jańalıqlar","Bul rásmiy jańalıqlar bólimi. Jańa xabarlar hám joybar jańalanıwları usı jerde jaylastırıladı."]
   ]
 };
 
-let currentLanguage = "en";
+let language="en";
 
-function openPanel(index) {
-  document.getElementById("panelTitle").textContent =
-    content[currentLanguage][index][0];
+function openInfo(index){
+  document.getElementById("info-title").textContent=infoData[language][index][0];
+  document.getElementById("info-text").textContent=infoData[language][index][1];
 
-  document.getElementById("panelText").textContent =
-    content[currentLanguage][index][1];
+  document.getElementById("info").classList.add("active");
 
-  document.getElementById("panel").classList.add("show");
-  document.getElementById("panel").scrollIntoView({
-    behavior: "smooth",
-    block: "center"
+  document.getElementById("info").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
   });
 }
 
-function closePanel() {
-  document.getElementById("panel").classList.remove("show");
+function closeInfo(){
+  document.getElementById("info").classList.remove("active");
 }
 
-/* LANGUAGES */
 
-const translations = {
-  en: {
-    tag: "INDEPENDENT TECHNOLOGY BRAND",
-    motto: "Think Smart. Build the Future.",
-    explore: "Explore ↓",
-    discover: "Discover MuwsaCorp",
-    cards: ["Who We Are", "About This Site", "What's Coming", "Latest News"],
-    desc: ["Discover our identity.", "Learn about this platform.", "Explore our future plans.", "Read our latest updates."],
-    community: "Our Community",
-    contact: "Contact",
-    close: "Close ✕"
+/* LANGUAGE INTERFACE */
+
+const ui={
+  en:{
+    eyebrow:"INDEPENDENT TECHNOLOGY BRAND",
+    motto:"Think Smart. Build the Future.",
+    explore:"Explore ↓",
+    discover:"Discover MuwsaCorp",
+    subtitle:"Explore our world.",
+    cards:["Who is this site?","What about this site?","What's coming?","What is news?"],
+    desc:["Discover the MuwsaCorp identity.","Learn about our official website.","See what is coming next.","Discover our announcements."],
+    projects:"Our Projects",
+    projectSub:"Ideas becoming reality.",
+    community:"Our Community",
+    contact:"Contact",
+    close:"Close ×"
   },
-  uz: {
-    tag: "MUSTAQIL TEXNOLOGIK BREND",
-    motto: "Aqlli fikrla. Kelajakni yarat.",
-    explore: "Kashf etish ↓",
-    discover: "MuwsaCorp bilan tanishing",
-    cards: ["Biz kimmiz?", "Bu sayt haqida", "Nimalar kutilmoqda?", "So‘nggi yangiliklar"],
-    desc: ["Biz haqimizda.", "Platformamiz bilan tanishing.", "Kelajak rejalarimiz.", "So‘nggi xabarlar."],
-    community: "Bizning hamjamiyat",
-    contact: "Aloqa",
-    close: "Yopish ✕"
+  uz:{
+    eyebrow:"MUSTAQIL TEXNOLOGIK BREND",
+    motto:"Aqlli fikrla. Kelajakni yarat.",
+    explore:"Kashf etish ↓",
+    discover:"MuwsaCorp bilan tanishing",
+    subtitle:"Bizning dunyomizni kashf eting.",
+    cards:["Biz kimmiz?","Bu sayt haqida","Nimalar kutilmoqda?","Yangiliklar"],
+    desc:["MuwsaCorp kimligini bilib oling.","Rasmiy saytimiz haqida.","Kelajak rejalarimiz.","Rasmiy e'lonlarimiz."],
+    projects:"Bizning loyihalarimiz",
+    projectSub:"G‘oyalar haqiqatga aylanmoqda.",
+    community:"Bizning hamjamiyat",
+    contact:"Aloqa",
+    close:"Yopish ×"
   },
-  qqr: {
-    tag: "ǴÁREZSIZ TEXNOLOGIYALÍQ BREND",
-    motto: "Aqıllı oyla. Keleshekti qur.",
-    explore: "Tanısıw ↓",
-    discover: "MuwsaCorp penen tanısıń",
-    cards: ["Biz kim bolamız?", "Bul sayt haqqında", "Ne kútiledi?", "Sońǵı jańalıqlar"],
-    desc: ["Biz haqqında.", "Platformamız haqqında.", "Keleshek rejemiz.", "Sońǵı xabarlar."],
-    community: "Bizdiń jámiyet",
-    contact: "Baylanıs",
-    close: "Jabıw ✕"
+  qqr:{
+    eyebrow:"ǴÁREZSIZ TEXNOLOGIYALÍQ BREND",
+    motto:"Aqıllı oyla. Keleshekti qur.",
+    explore:"Tanısıw ↓",
+    discover:"MuwsaCorp penen tanısıń",
+    subtitle:"Bizdiń dúnyamızdı tanıń.",
+    cards:["Biz kim bolamız?","Bul sayt haqqında","Ne kútiledi?","Jańalıqlar"],
+    desc:["MuwsaCorp haqqında.","Rásmiy saytımız haqqında.","Keleshek rejemiz.","Rásmiy xabarlarımız."],
+    projects:"Bizdiń joybarlarımız",
+    projectSub:"Ideyalar haqıyqatqa aylanbaqta.",
+    community:"Bizdiń jámiyet",
+    contact:"Baylanıs",
+    close:"Jabıw ×"
   }
 };
 
-document.getElementById("language").addEventListener("change", e => {
-  currentLanguage = e.target.value;
-  const t = translations[currentLanguage];
+document.getElementById("language").addEventListener("change",event=>{
+  language=event.target.value;
+  const t=ui[language];
 
-  document.getElementById("tag").textContent = t.tag;
-  document.getElementById("motto").textContent = t.motto;
-  document.getElementById("explore").textContent = t.explore;
-  document.getElementById("discoverTitle").textContent = t.discover;
-  document.getElementById("communityTitle").textContent = t.community;
-  document.getElementById("contactTitle").textContent = t.contact;
-  document.getElementById("close").textContent = t.close;
+  document.getElementById("eyebrow").textContent=t.eyebrow;
+  document.getElementById("motto").textContent=t.motto;
+  document.getElementById("explore").textContent=t.explore;
+  document.getElementById("discover-title").textContent=t.discover;
+  document.getElementById("discover-subtitle").textContent=t.subtitle;
+  document.getElementById("projects-title").textContent=t.projects;
+  document.getElementById("projects-subtitle").textContent=t.projectSub;
+  document.getElementById("community-title").textContent=t.community;
+  document.getElementById("contact-title").textContent=t.contact;
+  document.getElementById("close").textContent=t.close;
 
-  for (let i = 0; i < 4; i++) {
-    document.getElementById("card" + (i+1)).textContent = t.cards[i];
-    document.getElementById("desc" + (i+1)).textContent = t.desc[i];
+  for(let i=0;i<4;i++){
+    document.getElementById("c"+(i+1)).textContent=t.cards[i];
+    document.getElementById("d"+(i+1)).textContent=t.desc[i];
   }
 
-  closePanel();
+  closeInfo();
 });
-</script>
 
+</script>
 </body>
 </html>
